@@ -1,0 +1,41 @@
+# Etape E.3 : routes statiques en YAML vers l annuaire (lb:// = load balanced)
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          routes:
+            # Route 1 : tout ce qui commence par /calcul/ va vers calcul-service
+            - id: route-calcul
+              uri: lb://CALCUL-SERVICE
+              predicates:
+                - Path=/calcul/**
+            # Route 2 : tout ce qui commence par /operations/ va vers historique
+            - id: route-historique
+              uri: lb://HISTORIQUE-SERVICE
+              predicates:
+                - Path=/operations/**
+            # Routes 3 et 4 : description OpenAPI de chaque microservice (Swagger UI)
+            - id: doc-calcul
+              uri: lb://CALCUL-SERVICE
+              predicates:
+                - Path=/docs/calcul
+              filters:
+                - SetPath=/v3/api-docs
+            - id: doc-historique
+              uri: lb://HISTORIQUE-SERVICE
+              predicates:
+                - Path=/docs/historique
+              filters:
+                - SetPath=/v3/api-docs
+springdoc:
+  swagger-ui:
+    # Liste "Select a definition" : une entree par microservice
+    urls:
+      - name: calcul-service
+        url: /docs/calcul
+      - name: historique-service
+        url: /docs/historique

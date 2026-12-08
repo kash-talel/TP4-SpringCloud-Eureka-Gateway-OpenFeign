@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------------
+# Configuration FINALE de la passerelle : routes dynamiques (etape E.5).
+# Les configurations des etapes precedentes sont conservees dans des profils,
+# pour pouvoir les rejouer sans modifier ce fichier :
+#   --spring.profiles.active=e2   routes statiques YAML vers des adresses fixes
+#   --spring.profiles.active=e3   routes statiques YAML vers l'annuaire (lb://)
+#   --spring.profiles.active=e4   routes statiques en Java (bean RouteLocator)
+# ---------------------------------------------------------------------------
+server:
+  port: 8888
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      server:
+        webflux:
+          # Spring Cloud Gateway 5 : les en-tetes X-Forwarded-* ne sont ajoutes que si
+          # l'appelant est un proxy de confiance (correctif de securite CVE-2025-41235).
+          # Sans cette ligne, les microservices ne voient pas l'adresse 8888 du client :
+          # Swagger UI (zone Servers) et l'en-tete Location donneraient 8081 / 8082.
+          trusted-proxies: 127\.0\.0\.1|0:0:0:0:0:0:0:1
+          discovery:
+            locator:
+              # Une route par service present dans l'annuaire
+              enabled: true
+              # Noms Eureka en majuscules ; acceptes en minuscules dans l'URI
+              lower-case-service-id: true
+    loadbalancer:
+      cache:
+        ttl: 5s
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    registry-fetch-interval-seconds: 5
+  instance:
+    instance-id: ${spring.application.name}:${server.port}
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: gateway
+  # Spring Boot 4 / Spring Cloud Gateway 5 : l'acces au point "gateway" vaut "none"
+  # par defaut ; sans cette ligne, /actuator/gateway/routes repond 404 meme expose.
+  endpoint:
+    gateway:
+      access: read-only
+
+# Swagger UI de la passerelle : http://localhost:8888/swagger-ui.html
+springdoc:
+  swagger-ui:
+    # Routes dynamiques : chaque description est lue par la route du service
+    urls:
+      - name: calcul-service
+        url: /calcul-service/v3/api-docs
+      - name: historique-service
+        url: /historique-service/v3/api-docs

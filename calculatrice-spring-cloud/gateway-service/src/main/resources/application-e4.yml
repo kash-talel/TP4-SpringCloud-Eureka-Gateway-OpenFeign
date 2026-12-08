@@ -1,0 +1,17 @@
+# Etape E.4 : routes statiques en Java (bean RouteLocator de GatewayServiceApplication,
+# actif seulement avec ce profil). Pas de routes YAML, pas de routes dynamiques.
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+springdoc:
+  swagger-ui:
+    urls:
+      - name: calcul-service
+        url: /docs/calcul
+      - name: historique-service
+        url: /docs/historique

@@ -1,0 +1,24 @@
+===== eureka-service (8761)
+$ java -jar ... (eureka-service (8761))
+2026-12-08T13:56:19.553+01:00  Tomcat started on port 8761 (http) with context path '/'
+2026-12-08T13:56:20.668+01:00  Started EurekaServiceApplication in 8.158 seconds (process running for 8.784)
+===== calcul-service (8081)
+$ java -jar ... (calcul-service (8081))
+2026-12-08T13:56:33.416+01:00  Tomcat started on port 8081 (http) with context path '/'
+2026-12-08T13:56:33.579+01:00  DiscoveryClient_CALCUL-SERVICE/calcul-service:8081 - registration status: 204
+2026-12-08T13:56:34.669+01:00  Started CalculServiceApplication in 13.27 seconds (process running for 14.798)
+===== calcul-service (8083)
+$ java -jar ... (calcul-service (8083))
+2026-12-08T14:20:33.440+01:00  Tomcat started on port 8083 (http) with context path '/'
+2026-12-08T14:20:33.458+01:00  DiscoveryClient_CALCUL-SERVICE/calcul-service:8083 - registration status: 204
+2026-12-08T14:20:34.573+01:00  Started CalculServiceApplication in 7.443 seconds (process running for 7.958)
+===== historique-service (8082)
+$ java -jar ... (historique-service (8082))
+2026-12-08T14:24:23.953+01:00  Tomcat started on port 8082 (http) with context path '/'
+2026-12-08T14:24:23.963+01:00  DiscoveryClient_HISTORIQUE-SERVICE/historique-service:8082 - registration status: 204
+2026-12-08T14:24:25.063+01:00  Started HistoriqueServiceApplication in 7.613 seconds (process running for 8.1)
+===== gateway-service (8888)
+$ java -jar ... (gateway-service (8888))
+2026-12-08T14:22:50.037+01:00  DiscoveryClient_GATEWAY-SERVICE/gateway-service:8888 - registration status: 204
+2026-12-08T14:22:50.275+01:00  Netty started on port 8888 (http)
+2026-12-08T14:22:52.559+01:00  Started GatewayServiceApplication in 11.895 seconds (process running for 12.426)

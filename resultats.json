@@ -1,0 +1,427 @@
+{
+  "dashboard_tous": {
+    "calcul_up": 2,
+    "seconds": 2.9,
+    "capture": "01-b5-eureka-tableau-de-bord.png"
+  },
+  "c4": {
+    "status": "200",
+    "url": "http://localhost:8081/calcul/somme?a=2&b=3",
+    "body": "5",
+    "headers": "connection: keep-alive \n content-length: 1 \n content-type: text/plain;charset=UTF-8 \n date: Tue,08 Dec 2026 13:19:58 GMT \n keep-alive: timeout=60",
+    "trace": [
+      "[calcul-service:8081] somme 2+3"
+    ],
+    "capture": "02-c4-swagger-8081-somme.png"
+  },
+  "c5": {
+    "status": "200",
+    "url": "http://localhost:8083/calcul/produit?a=6&b=7",
+    "body": "42",
+    "headers": "connection: keep-alive \n content-length: 2 \n content-type: text/plain;charset=UTF-8 \n date: Tue,08 Dec 2026 13:20:00 GMT \n keep-alive: timeout=60",
+    "trace": [
+      "[calcul-service:8083] produit 6*7"
+    ],
+    "capture": "03-c5-swagger-8083-produit.png"
+  },
+  "c6_arret": {
+    "calcul_up": 1,
+    "seconds": 24.6,
+    "capture": "04-c6-eureka-apres-arret-8083.png"
+  },
+  "c6_relance": {
+    "calcul_up": 2,
+    "seconds": 10.0,
+    "capture": "05-c6-eureka-apres-relance-8083.png"
+  },
+  "d4": [
+    {
+      "status": "201",
+      "url": "http://localhost:8082/operations",
+      "body": "{\n  \"id\": 1,\n  \"operateur\": \"somme\",\n  \"a\": 8,\n  \"b\": 2,\n  \"resultat\": 10\n}",
+      "headers": "connection: keep-alive \n content-type: application/json \n date: Tue,08 Dec 2026 13:20:46 GMT \n keep-alive: timeout=60 \n location: http://localhost:8082/operations/1 \n transfer-encoding: chunked",
+      "trace": [
+        "[calcul-service:8081] somme 8+2"
+      ],
+      "capture": "06-d4-1-post-somme.png"
+    },
+    {
+      "status": "201",
+      "url": "http://localhost:8082/operations",
+      "body": "{\n  \"id\": 2,\n  \"operateur\": \"produit\",\n  \"a\": 6,\n  \"b\": 7,\n  \"resultat\": 42\n}",
+      "headers": "connection: keep-alive \n content-type: application/json \n date: Tue,08 Dec 2026 13:20:48 GMT \n keep-alive: timeout=60 \n location: http://localhost:8082/operations/2 \n transfer-encoding: chunked",
+      "trace": [
+        "[calcul-service:8083] produit 6*7"
+      ],
+      "capture": "07-d4-2-post-produit.png"
+    },
+    {
+      "status": "201",
+      "url": "http://localhost:8082/operations",
+      "body": "{\n  \"id\": 3,\n  \"operateur\": \"division\",\n  \"a\": 7,\n  \"b\": 2,\n  \"resultat\": 3.5\n}",
+      "headers": "connection: keep-alive \n content-type: application/json \n date: Tue,08 Dec 2026 13:20:51 GMT \n keep-alive: timeout=60 \n location: http://localhost:8082/operations/3 \n transfer-encoding: chunked",
+      "trace": [
+        "[calcul-service:8081] division 7/2"
+      ],
+      "capture": "08-d4-3-post-division.png"
+    },
+    {
+      "status": "400",
+      "url": "http://localhost:8082/operations",
+      "body": "{\n  \"erreur\": \"Erreur : division par 0 impossible\"\n}",
+      "headers": "connection: close \n content-type: application/json \n date: Tue,08 Dec 2026 13:20:53 GMT \n transfer-encoding: chunked",
+      "trace": [
+        "[calcul-service:8081] division 7/0"
+      ],
+      "capture": "09-d4-4-post-division-par-0.png"
+    },
+    {
+      "status": "400",
+      "url": "http://localhost:8082/operations",
+      "body": "{\n  \"erreur\": \"Operateur inconnu : racine\"\n}",
+      "headers": "connection: close \n content-type: application/json \n date: Tue,08 Dec 2026 13:20:55 GMT \n transfer-encoding: chunked",
+      "trace": [],
+      "capture": "10-d4-5-post-racine.png"
+    },
+    {
+      "status": "200",
+      "url": "http://localhost:8082/operations",
+      "body": "[\n  {\n    \"id\": 1,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 2,\n    \"operateur\": \"produit\",\n    \"a\": 6,\n    \"b\": 7,\n    \"resultat\": 42\n  },\n  {\n    \"id\": 3,\n    \"operateur\": \"division\",\n    \"a\": 7,\n    \"b\": 2,\n    \"resultat\": 3.5\n  }\n]",
+      "headers": "connection: keep-alive \n content-length: 176 \n content-type: application/json \n date: Tue,08 Dec 2026 13:20:58 GMT \n keep-alive: timeout=60",
+      "trace": [],
+      "capture": "11-d4-6-get-operations.png"
+    },
+    {
+      "status": "200",
+      "url": "http://localhost:8082/operations/2",
+      "body": "{\n  \"id\": 2,\n  \"operateur\": \"produit\",\n  \"a\": 6,\n  \"b\": 7,\n  \"resultat\": 42\n}",
+      "headers": "connection: keep-alive \n content-type: application/json \n date: Tue,08 Dec 2026 13:21:00 GMT \n keep-alive: timeout=60 \n transfer-encoding: chunked",
+      "trace": [],
+      "capture": "12-d4-7-get-operation-2.png"
+    }
+  ],
+  "d1": [
+    {
+      "trace": [
+        "[calcul-service:8081] somme 8+2"
+      ],
+      "status": "201\nUndocumented",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8083] somme 8+2"
+      ],
+      "status": "201\nUndocumented",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8081] somme 8+2"
+      ],
+      "status": "201\nUndocumented",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8083] somme 8+2"
+      ],
+      "status": "201\nUndocumented",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8081] somme 8+2"
+      ],
+      "status": "201\nUndocumented",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8083] somme 8+2"
+      ],
+      "status": "201\nUndocumented",
+      "capture": "13-d1-requete1-six-envois.png"
+    }
+  ],
+  "e2_header_calcul": "14-e2-gateway-swagger-calcul.png",
+  "e2_header_historique": "15-e2-gateway-swagger-historique.png",
+  "e2": [
+    {
+      "status": "200",
+      "url": "http://localhost:8888/calcul/somme?a=2&b=3",
+      "body": "5",
+      "headers": "content-length: 1 \n content-type: text/plain;charset=UTF-8 \n date: Tue,08 Dec 2026 13:21:12 GMT",
+      "trace": [
+        "[calcul-service:8081] somme 2+3"
+      ],
+      "capture": "16-e2-1-somme.png"
+    },
+    {
+      "status": "400",
+      "url": "http://localhost:8888/calcul/division?a=7&b=0",
+      "body": "Erreur : division par 0 impossible",
+      "headers": "content-length: 34 \n content-type: text/plain;charset=UTF-8 \n date: Tue,08 Dec 2026 13:21:15 GMT",
+      "trace": [
+        "[calcul-service:8081] division 7/0"
+      ],
+      "capture": "17-e2-2-division-par-0.png"
+    },
+    {
+      "status": "200",
+      "url": "http://localhost:8888/operations",
+      "body": "[\n  {\n    \"id\": 1,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 2,\n    \"operateur\": \"produit\",\n    \"a\": 6,\n    \"b\": 7,\n    \"resultat\": 42\n  },\n  {\n    \"id\": 3,\n    \"operateur\": \"division\",\n    \"a\": 7,\n    \"b\": 2,\n    \"resultat\": 3.5\n  },\n  {\n    \"id\": 4,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 5,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 6,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 7,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 8,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 9,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  }\n]",
+      "headers": "content-length: 518 \n content-type: application/json \n date: Tue,08 Dec 2026 13:21:17 GMT",
+      "trace": [],
+      "capture": "18-e2-3-get-operations.png"
+    },
+    {
+      "status": "201",
+      "url": "http://localhost:8888/operations",
+      "body": "{\n  \"id\": 10,\n  \"operateur\": \"soustraction\",\n  \"a\": 10,\n  \"b\": 4,\n  \"resultat\": 6\n}",
+      "headers": "content-type: application/json \n date: Tue,08 Dec 2026 13:21:20 GMT \n location: http://localhost:8888/operations/10 \n transfer-encoding: chunked",
+      "trace": [
+        "[calcul-service:8083] soustraction 10-4"
+      ],
+      "capture": "19-e2-4-post-soustraction.png"
+    },
+    {
+      "status": "200",
+      "url": "http://localhost:8888/calcul/somme/detail?a=2&b=3",
+      "body": "{\n  \"operation\": \"somme\",\n  \"a\": 2,\n  \"b\": 3,\n  \"resultat\": 5\n}",
+      "headers": "content-length: 48 \n content-type: application/json \n date: Tue,08 Dec 2026 13:21:23 GMT",
+      "trace": [],
+      "capture": "20-e2-5-somme-detail.png"
+    },
+    {
+      "status": "404",
+      "body": "{\"timestamp\":\"2026-12-08T13:21:25.953Z\",\"path\":\"/bonjour\",\"status\":404,\"error\":\"Not Found\",\"requestId\":\"52e8b52e-58\"}",
+      "capture": "21-e2-6-bonjour-navigateur.png",
+      "trace": []
+    }
+  ],
+  "e2_repete": [
+    {
+      "trace": [
+        "[calcul-service:8081] somme 2+3"
+      ],
+      "status": "200",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8081] somme 2+3"
+      ],
+      "status": "200",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8081] somme 2+3"
+      ],
+      "status": "200",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8081] somme 2+3"
+      ],
+      "status": "200",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8081] somme 2+3"
+      ],
+      "status": "200",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8081] somme 2+3"
+      ],
+      "status": "200",
+      "capture": "22-e2-requete1-six-clics.png"
+    }
+  ],
+  "e3_repete": [
+    {
+      "trace": [
+        "[calcul-service:8081] somme 2+3"
+      ],
+      "status": "200",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8083] somme 2+3"
+      ],
+      "status": "200",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8081] somme 2+3"
+      ],
+      "status": "200",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8083] somme 2+3"
+      ],
+      "status": "200",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8081] somme 2+3"
+      ],
+      "status": "200",
+      "capture": null
+    },
+    {
+      "trace": [
+        "[calcul-service:8081] somme 2+3"
+      ],
+      "status": "200",
+      "capture": "23-e3-requete1-six-clics.png"
+    }
+  ],
+  "e4_routes": "24-e4-actuator-routes-java.png",
+  "e4": [
+    {
+      "status": "200",
+      "url": "http://localhost:8888/calcul/somme?a=2&b=3",
+      "body": "5",
+      "headers": "content-length: 1 \n content-type: text/plain;charset=UTF-8 \n date: Tue,08 Dec 2026 13:22:27 GMT",
+      "trace": [
+        "[calcul-service:8083] somme 2+3"
+      ],
+      "capture": "25-e4-1-somme.png"
+    },
+    {
+      "status": "400",
+      "url": "http://localhost:8888/calcul/division?a=7&b=0",
+      "body": "Erreur : division par 0 impossible",
+      "headers": "content-length: 34 \n content-type: text/plain;charset=UTF-8 \n date: Tue,08 Dec 2026 13:22:30 GMT",
+      "trace": [
+        "[calcul-service:8081] division 7/0"
+      ],
+      "capture": null
+    },
+    {
+      "status": "200",
+      "url": "http://localhost:8888/operations",
+      "body": "[\n  {\n    \"id\": 1,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 2,\n    \"operateur\": \"produit\",\n    \"a\": 6,\n    \"b\": 7,\n    \"resultat\": 42\n  },\n  {\n    \"id\": 3,\n    \"operateur\": \"division\",\n    \"a\": 7,\n    \"b\": 2,\n    \"resultat\": 3.5\n  },\n  {\n    \"id\": 4,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 5,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 6,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 7,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 8,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 9,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 10,\n    \"operateur\": \"soustraction\",\n    \"a\": 10,\n    \"b\": 4,\n    \"resultat\": 6\n  }\n]",
+      "headers": "content-length: 583 \n content-type: application/json \n date: Tue,08 Dec 2026 13:22:33 GMT",
+      "trace": [],
+      "capture": null
+    },
+    {
+      "status": "201",
+      "url": "http://localhost:8888/operations",
+      "body": "{\n  \"id\": 11,\n  \"operateur\": \"soustraction\",\n  \"a\": 10,\n  \"b\": 4,\n  \"resultat\": 6\n}",
+      "headers": "content-type: application/json \n date: Tue,08 Dec 2026 13:22:35 GMT \n location: http://localhost:8888/operations/11 \n transfer-encoding: chunked",
+      "trace": [
+        "[calcul-service:8081] soustraction 10-4"
+      ],
+      "capture": "26-e4-4-post-soustraction.png"
+    },
+    {
+      "status": "200",
+      "url": "http://localhost:8888/calcul/somme/detail?a=2&b=3",
+      "body": "{\n  \"operation\": \"somme\",\n  \"a\": 2,\n  \"b\": 3,\n  \"resultat\": 5\n}",
+      "headers": "content-length: 48 \n content-type: application/json \n date: Tue,08 Dec 2026 13:22:38 GMT",
+      "trace": [],
+      "capture": null
+    },
+    {
+      "status": "404",
+      "trace": []
+    }
+  ],
+  "e5_header_calcul": "27-e5-gateway-swagger-calcul.png",
+  "e5_header_historique": "28-e5-gateway-swagger-historique.png",
+  "e5": [
+    {
+      "status": "200",
+      "url": "http://localhost:8888/calcul-service/calcul/somme?a=2&b=3",
+      "body": "5",
+      "headers": "content-length: 1 \n content-type: text/plain;charset=UTF-8 \n date: Tue,08 Dec 2026 13:23:09 GMT",
+      "trace": [
+        "[calcul-service:8083] somme 2+3"
+      ],
+      "capture": "29-e5-1-somme.png"
+    },
+    {
+      "status": "200",
+      "url": "http://localhost:8888/calcul-service/calcul/produit/6/7",
+      "body": "42",
+      "headers": "content-length: 2 \n content-type: text/plain;charset=UTF-8 \n date: Tue,08 Dec 2026 13:23:12 GMT",
+      "trace": [
+        "[calcul-service:8081] produit (chemin) 6*7"
+      ],
+      "capture": "30-e5-2-produit-chemin.png"
+    },
+    {
+      "status": "200",
+      "url": "http://localhost:8888/historique-service/operations",
+      "body": "[\n  {\n    \"id\": 1,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 2,\n    \"operateur\": \"produit\",\n    \"a\": 6,\n    \"b\": 7,\n    \"resultat\": 42\n  },\n  {\n    \"id\": 3,\n    \"operateur\": \"division\",\n    \"a\": 7,\n    \"b\": 2,\n    \"resultat\": 3.5\n  },\n  {\n    \"id\": 4,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 5,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 6,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 7,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 8,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 9,\n    \"operateur\": \"somme\",\n    \"a\": 8,\n    \"b\": 2,\n    \"resultat\": 10\n  },\n  {\n    \"id\": 10,\n    \"operateur\": \"soustraction\",\n    \"a\": 10,\n    \"b\": 4,\n    \"resultat\": 6\n  },\n  {\n    \"id\": 11,\n    \"operateur\": \"soustraction\",\n    \"a\": 10,\n    \"b\": 4,\n    \"resultat\": 6\n  }\n]",
+      "headers": "content-length: 648 \n content-type: application/json \n date: Tue,08 Dec 2026 13:23:15 GMT",
+      "trace": [],
+      "capture": "31-e5-3-get-operations.png"
+    },
+    {
+      "status": "201",
+      "url": "http://localhost:8888/historique-service/operations",
+      "body": "{\n  \"id\": 12,\n  \"operateur\": \"somme\",\n  \"a\": 1,\n  \"b\": 1,\n  \"resultat\": 2\n}",
+      "headers": "content-type: application/json \n date: Tue,08 Dec 2026 13:23:18 GMT \n location: http://localhost:8888/historique-service/operations/12 \n transfer-encoding: chunked",
+      "trace": [
+        "[calcul-service:8083] somme 1+1"
+      ],
+      "capture": "32-e5-4-post-somme.png"
+    },
+    {
+      "status": "404",
+      "body": "{\"timestamp\":\"2026-12-08T13:23:20.676Z\",\"path\":\"/calcul/somme\",\"status\":404,\"error\":\"Not Found\",\"requestId\":\"ba0d81f2-44\"}",
+      "capture": "33-e5-5-ancienne-uri-navigateur.png",
+      "trace": []
+    },
+    {
+      "status": "200",
+      "body": "[{\"predicate\":\"(RouteDefinitionRouteLocator$$Lambda$1505/0x00000257d2794000 && Paths: [/calcul-service/**], match trailing slash: true)\",\"metadata\":{\"management.port\":\"8081\"},\"route_id\":\"ReactiveCompositeDiscoveryClient_CALCUL-SERVICE\",\"filters\":[\"[[RewritePath /calcul-service/?(?<remaining>.*) = '/${remaining}'], order = 1]\"],\"uri\":\"lb://CALCUL-SERVICE\",\"order\":0},{\"predicate\":\"(RouteDefinitionRouteLocator$$Lambda$1505/0x00000257d2794000 && Paths: [/gateway-service/**], match trailing slash: true)\",\"metadata\":{\"management.port\":\"8888\"},\"route_id\":\"ReactiveCompositeDiscoveryClient_GATEWAY-SERVICE\",\"filters\":[\"[[RewritePath /gateway-service/?(?<remaining>.*) = '/${remaining}'], order = 1]\"],\"uri\":\"lb://GATEWAY-SERVICE\",\"order\":0},{\"predicate\":\"(RouteDefinitionRouteLocator$$Lambda$1505/0x00000257d2794000 && Paths: [/historique-service/**], match trailing slash: true)\",\"metadata\":{\"management.port\":\"8082\"},\"route_id\":\"ReactiveCompositeDiscoveryClient_HISTORIQUE-SERVICE\",\"filters\":[\"[[RewritePath /historique-service/?(?<remaining>.*) = '/${remaining}'], order = 1]\"],\"uri\":\"lb://HISTORIQUE-SERVICE\",\"order\":0}]",
+      "capture": "34-e5-6-gateway-service-actuator-routes.png",
+      "trace": []
+    }
+  ],
+  "e5_routes": {
+    "capture": "35-e5-actuator-routes-dynamiques.png",
+    "ids": [
+      "ReactiveCompositeDiscoveryClient_CALCUL-SERVICE",
+      "ReactiveCompositeDiscoveryClient_GATEWAY-SERVICE",
+      "ReactiveCompositeDiscoveryClient_HISTORIQUE-SERVICE"
+    ]
+  },
+  "e5_sans_historique": {
+    "capture": "36-e5-routes-sans-historique.png",
+    "ids": [
+      "ReactiveCompositeDiscoveryClient_CALCUL-SERVICE",
+      "ReactiveCompositeDiscoveryClient_GATEWAY-SERVICE"
+    ],
+    "seconds": 53.1
+  },
+  "e5_retour_historique": {
+    "ids": [
+      "ReactiveCompositeDiscoveryClient_CALCUL-SERVICE",
+      "ReactiveCompositeDiscoveryClient_GATEWAY-SERVICE",
+      "ReactiveCompositeDiscoveryClient_HISTORIQUE-SERVICE"
+    ],
+    "seconds": 21.3
+  },
+  "dashboard_final": {
+    "calcul_up": 2,
+    "seconds": 2.8,
+    "capture": "37-eureka-final-trois-services.png"
+  }
+}

@@ -1,0 +1,14 @@
+===== D.2 : nom de service erroné (CALCUL-SERVIC)
+
+$ curl -i -X POST -H 'Content-Type: application/json' -d '{"operateur":"somme","a":8,"b":2}' http://localhost:8084/operations
+HTTP/1.1 503 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: close
+
+{"erreur":"calcul-service injoignable"}
+
+===== D.2 : console d'historique-service
+$ java -jar historique-service.jar --server.port=8084   # CalculClient avec name = "CALCUL-SERVIC"
+WARN o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: CALCUL-SERVIC
+WARN .s.c.o.l.FeignBlockingLoadBalancerClient : Load balancer does not contain an instance for the service CALCUL-SERVIC
